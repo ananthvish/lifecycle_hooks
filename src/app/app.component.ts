@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ContentChild, ElementRef } from '@angular/core';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +7,15 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'lifecycle';
+
+  inputVal: string = '';
+
+  constructor() {
+    console.log('From app constructor');
+    // console.log(this.projectedContent);
+  }
+
+  onBtnClicked(inputEl: HTMLInputElement){
+    this.inputVal = inputEl.value;
+  }
 }
